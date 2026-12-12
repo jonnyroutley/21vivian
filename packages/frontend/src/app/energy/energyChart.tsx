@@ -313,7 +313,10 @@ export function EnergyChart({
 								cursor={false}
 								content={<ChartTooltipContent hideLabel={false} />}
 							/>
-							<ChartLegend className="mt-8" content={<ChartLegendContent />} />
+							<ChartLegend
+								wrapperStyle={{ marginTop: "2rem" }}
+								content={<ChartLegendContent />}
+							/>
 							<Bar
 								dataKey="electricity"
 								fill="var(--color-electricity)"

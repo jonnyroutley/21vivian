@@ -124,7 +124,7 @@ export function CarCalendar({
 					return (
 						<div
 							key={day.format("YYYY-MM-DD")}
-							className={`group relative min-h-[5.5rem] border-b border-r border-neutral-800/70 sm:min-h-[7rem] ${
+							className={`group relative min-h-22 border-b border-r border-neutral-800/70 sm:min-h-28 ${
 								inMonth ? "" : "bg-neutral-950/40"
 							}`}
 						>

@@ -87,7 +87,7 @@ export default function ChatPage() {
 						onSubmit={handleSubmit}
 					>
 						<input
-							className="bg-white w-full shadow-sm px-4 py-3 border border-neutral-300 rounded-xl"
+							className="bg-white w-full shadow-xs px-4 py-3 border border-neutral-300 rounded-xl"
 							type="text"
 							placeholder="Ask me anything"
 							name="message"

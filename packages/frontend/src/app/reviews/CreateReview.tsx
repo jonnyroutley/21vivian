@@ -34,6 +34,7 @@ function ReviewRow({
 			<h2 className="text-xl">{title}</h2>
 			<div className="flex flex-row gap-2 text-lg">
 				{[...Array(stars)].map((_, i) => {
+					// biome-ignore lint/suspicious/noArrayIndexKey: identical star icons
 					return <div key={`${i}star${idx}`}>🐈‍⬛</div>;
 				})}
 			</div>
@@ -82,7 +83,7 @@ export function CreateReview({ reviews }: { reviews: Review[] }) {
 						});
 
 						if (parsed.error) {
-							setError(parsed.error.errors[0]?.message);
+							setError(parsed.error.issues[0]?.message);
 							return;
 						}
 						setError(undefined);
@@ -154,7 +155,7 @@ export function CreateReview({ reviews }: { reviews: Review[] }) {
 						{error && <p className="text-red-100">{error}</p>}
 						<button
 							type="submit"
-							className="mx-auto my-4 rounded-md bg-gradient-to-tr from-neutral-50 to-neutral-400 px-6 py-4 text-xl transition-all hover:ring-2 hover:ring-white hover:ring-offset-2"
+							className="mx-auto my-4 rounded-md bg-linear-to-tr from-neutral-50 to-neutral-400 px-6 py-4 text-xl transition-all hover:ring-2 hover:ring-white hover:ring-offset-2"
 						>
 							Submit
 						</button>

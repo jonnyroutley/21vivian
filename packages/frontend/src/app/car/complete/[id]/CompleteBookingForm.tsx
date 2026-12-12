@@ -141,7 +141,7 @@ export function CompleteBookingForm({ booking }: { booking: CarBooking }) {
 							value={miles}
 							onChange={(e) => setMiles(e.target.value)}
 							placeholder="0"
-							className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-3 font-mono text-2xl font-bold text-amber-400 outline-none transition-colors placeholder:text-neutral-700 focus:border-amber-400"
+							className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-3 font-mono text-2xl font-bold text-amber-400 outline-hidden transition-colors placeholder:text-neutral-700 focus:border-amber-400"
 						/>
 						<span className="absolute right-4 top-1/2 -translate-y-1/2 font-mono text-sm text-neutral-500">
 							miles
@@ -196,7 +196,7 @@ export function CompleteBookingForm({ booking }: { booking: CarBooking }) {
 								value={fuelCost}
 								onChange={(e) => setFuelCost(e.target.value)}
 								placeholder="0.00"
-								className="w-full rounded-lg border border-neutral-700 bg-neutral-950 py-3 pl-8 pr-3 font-mono text-lg text-neutral-50 outline-none transition-colors placeholder:text-neutral-700 focus:border-amber-400"
+								className="w-full rounded-lg border border-neutral-700 bg-neutral-950 py-3 pl-8 pr-3 font-mono text-lg text-neutral-50 outline-hidden transition-colors placeholder:text-neutral-700 focus:border-amber-400"
 							/>
 						</div>
 					</label>
@@ -211,7 +211,7 @@ export function CompleteBookingForm({ booking }: { booking: CarBooking }) {
 						onChange={(e) => setTripNote(e.target.value)}
 						rows={3}
 						placeholder="Anything to report? Scrapes, smells, a cracking playlist…"
-						className="resize-none rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm text-neutral-50 outline-none transition-colors placeholder:text-neutral-600 focus:border-amber-400"
+						className="resize-none rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm text-neutral-50 outline-hidden transition-colors placeholder:text-neutral-600 focus:border-amber-400"
 					/>
 				</label>
 

@@ -121,7 +121,7 @@ export function BookingDialog({
 						type="datetime-local"
 						value={startsAt}
 						onChange={(e) => setStartsAt(e.target.value)}
-						className="rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-neutral-50 outline-none transition-colors focus:border-amber-400"
+						className="rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-neutral-50 outline-hidden transition-colors focus:border-amber-400"
 					/>
 				</label>
 
@@ -133,7 +133,7 @@ export function BookingDialog({
 						type="datetime-local"
 						value={endsAt}
 						onChange={(e) => setEndsAt(e.target.value)}
-						className="rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-neutral-50 outline-none transition-colors focus:border-amber-400"
+						className="rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-neutral-50 outline-hidden transition-colors focus:border-amber-400"
 					/>
 				</label>
 

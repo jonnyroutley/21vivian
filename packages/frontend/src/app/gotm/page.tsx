@@ -19,7 +19,7 @@ export default function GirlfriendOfTheMonth() {
 					<h1 className="z-10 text-7xl text-amber-300">
 						Girlfriend of the month
 					</h1>
-					<div className="flex flex-shrink-0 flex-col items-center gap-12 lg:flex-row">
+					<div className="flex shrink-0 flex-col items-center gap-12 lg:flex-row">
 						{/* <div className="z-10 h-96 w-64 bg-amber-800"></div> */}
 
 						<FlipCard girlfriendKey="girlfriend4" />

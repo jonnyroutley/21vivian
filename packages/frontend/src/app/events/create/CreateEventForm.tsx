@@ -71,7 +71,7 @@ export function CreateEventForm() {
 					image_id,
 				});
 				if (result.error) {
-					setError(result.error.errors[0]?.message);
+					setError(result.error.issues[0]?.message);
 					return;
 				}
 				setError(undefined);
