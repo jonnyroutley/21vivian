@@ -5,6 +5,7 @@ info:
 servers:
 - url: http://0.0.0.0:8000
 tags:
+- name: Bingo
 - name: Car
 - name: Chat
 - name: Event
@@ -92,6 +93,68 @@ paths:
           description: Returns a list of the events
         '500':
           description: Likely an issue with the database connection.
+  /bingo/{board}:
+    get:
+      tags:
+      - Bingo
+      summary: Every square of a board that has ever been toggled.
+      parameters:
+      - name: board
+        schema:
+          type: string
+        in: path
+        required: true
+        deprecated: false
+        explode: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BingoSquareDto'
+        '400':
+          description: ''
+        '500':
+          description: ''
+  /bingo/{board}/{square}:
+    put:
+      tags:
+      - Bingo
+      parameters:
+      - name: board
+        schema:
+          type: string
+        in: path
+        required: true
+        deprecated: false
+        explode: true
+      - name: square
+        schema:
+          type: string
+        in: path
+        required: true
+        deprecated: false
+        explode: true
+      requestBody:
+        content:
+          application/json; charset=utf-8:
+            schema:
+              $ref: '#/components/schemas/SetBingoSquareInput'
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/BingoSquareDto'
+        '400':
+          description: ''
+        '500':
+          description: ''
   /car/bookings:
     get:
       tags:
@@ -366,6 +429,19 @@ components:
         event_id:
           type: integer
           format: int32
+    BingoSquareDto:
+      type: object
+      required:
+      - square
+      - checked
+      - updated_at
+      properties:
+        square:
+          type: string
+        checked:
+          type: boolean
+        updated_at:
+          type: string
     CarBookingDto:
       type: object
       required:
@@ -579,6 +655,13 @@ components:
       properties:
         id:
           type: string
+    SetBingoSquareInput:
+      type: object
+      required:
+      - checked
+      properties:
+        checked:
+          type: boolean
     SuccessMessage:
       type: object
       required:
