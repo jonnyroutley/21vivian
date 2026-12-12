@@ -32,13 +32,16 @@ function seeded(n: number) {
 	return x - Math.floor(x);
 }
 
+// Rounded so the inline styles serialise identically on server and client.
+const round = (n: number) => Math.round(n * 100) / 100;
+
 const FLAKES = Array.from({ length: 40 }, (_, i) => ({
-	left: seeded(i) * 100,
-	size: 4 + seeded(i + 100) * 10,
-	duration: 8 + seeded(i + 200) * 12,
-	delay: -seeded(i + 300) * 20,
-	drift: (seeded(i + 400) - 0.5) * 80,
-	opacity: 0.4 + seeded(i + 500) * 0.6,
+	left: round(seeded(i) * 100),
+	size: round(4 + seeded(i + 100) * 10),
+	duration: round(8 + seeded(i + 200) * 12),
+	delay: round(-seeded(i + 300) * 20),
+	drift: round((seeded(i + 400) - 0.5) * 80),
+	opacity: round(0.4 + seeded(i + 500) * 0.6),
 }));
 
 const TILES = SQUARES.map((square, i) => ({
@@ -47,8 +50,8 @@ const TILES = SQUARES.map((square, i) => ({
 		bg: "#E5142B",
 		fg: "#FFF3B0",
 	},
-	tilt: (seeded(i + 600) - 0.5) * 6,
-	stampTilt: (seeded(i + 700) - 0.5) * 40,
+	tilt: round((seeded(i + 600) - 0.5) * 6),
+	stampTilt: round((seeded(i + 700) - 0.5) * 40),
 }));
 
 const styles = `

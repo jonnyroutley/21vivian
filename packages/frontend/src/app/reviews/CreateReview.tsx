@@ -1,6 +1,6 @@
 "use client";
 
-import { useOptimistic, useRef, useState } from "react";
+import { Fragment, useOptimistic, useRef, useState } from "react";
 import { z } from "zod";
 
 import { createReview, type NewReview, type Review } from "@/actions/reviews";
@@ -108,12 +108,13 @@ export function CreateReview({ reviews }: { reviews: Review[] }) {
 								<legend className="text-xl text-white">Rating /5</legend>
 								<div className="flex flex-row-reverse justify-end">
 									{Array.from(Array(5)).map((_, idx) => (
-										<>
+										<Fragment
+											key={`star-${
+												// biome-ignore lint/suspicious/noArrayIndexKey: they will be unique
+												idx
+											}`}
+										>
 											<input
-												key={`star-${
-													// biome-ignore lint/suspicious/noArrayIndexKey: they will be unique
-													idx
-												}`}
 												type="radio"
 												name="stars"
 												value={5 - idx}
@@ -128,7 +129,7 @@ export function CreateReview({ reviews }: { reviews: Review[] }) {
 													🐈‍⬛
 												</div>
 											</label>
-										</>
+										</Fragment>
 									))}
 								</div>
 							</div>
