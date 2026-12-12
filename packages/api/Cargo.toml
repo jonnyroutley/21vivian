@@ -7,23 +7,23 @@ edition = "2021"
 members = [".", "entity", "migration"]
 
 [dependencies]
-tokio = { version = "1.37.0", features = ["full"] }
-sea-orm = { version = "0.12", features = [
+tokio = { version = "1.54.2", features = ["full"] }
+sea-orm = { version = "2.0.4", features = [
   "sqlx-postgres",
   "runtime-tokio-rustls",
   "macros",
 ] }
-futures = "0.3.30"
+futures = "0.3.34"
 dotenvy = "0.15.7"
-chrono = { version = "0.4.38", default_features = false }
-poem-openapi = { version = "5.0.2", features = ["swagger-ui"] }
-serde = "1.0.203"
-aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-aws-sdk-s3 = "1.42.0"
+chrono = { version = "0.4.46", default-features = false }
+poem-openapi = { version = "5.1.16", features = ["swagger-ui"] }
+serde = "1.0.230"
+aws-config = { version = "1.14.0", features = ["behavior-version-latest"] }
+aws-sdk-s3 = "1.165.0"
 entity = { path = "entity" }
 migration = { path = "migration" } # depends on your needs
-poem = "3.0.0"
-reqwest = { version = "0.12.8", features = ["json"] }
-serde_json = "1.0.128"
-tracing-subscriber = "0.3.18"
-uuid = { version = "1.11.0", features = ["v4", "fast-rng"] }
+poem = "3.1.12"
+reqwest = { version = "0.13.5", features = ["json", "form"] }
+serde_json = "1.0.157"
+tracing-subscriber = "0.3.23"
+uuid = { version = "1.29.3", features = ["v4", "fast-rng"] }
