@@ -6,11 +6,10 @@ import { CompleteBookingForm } from "./CompleteBookingForm";
 
 export const dynamic = "force-dynamic";
 
-export default async function CompleteBookingPage({
-	params,
-}: {
-	params: { id: string };
+export default async function CompleteBookingPage(props: {
+	params: Promise<{ id: string }>;
 }) {
+	const params = await props.params;
 	const id = Number(params.id);
 	const booking = Number.isNaN(id) ? null : await getBooking(id);
 

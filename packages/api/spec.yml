@@ -401,6 +401,7 @@ components:
   schemas:
     Attendee:
       type: object
+      title: Attendee
       required:
       - id
       - event_id
@@ -420,6 +421,7 @@ components:
           format: naive-date-time
     AttendeeInputModel:
       type: object
+      title: AttendeeInputModel
       required:
       - name
       - event_id
@@ -431,6 +433,7 @@ components:
           format: int32
     BingoSquareDto:
       type: object
+      title: BingoSquareDto
       required:
       - square
       - checked
@@ -444,6 +447,7 @@ components:
           type: string
     CarBookingDto:
       type: object
+      title: CarBookingDto
       required:
       - id
       - driver_name
@@ -481,6 +485,7 @@ components:
           description: 'One of: upcoming, active, awaiting_completion, completed'
     CarErrorMessage:
       type: object
+      title: CarErrorMessage
       required:
       - message
       properties:
@@ -488,6 +493,7 @@ components:
           type: string
     ChatDto:
       type: object
+      title: ChatDto
       required:
       - message
       properties:
@@ -495,6 +501,7 @@ components:
           type: string
     ChatInput:
       type: object
+      title: ChatInput
       required:
       - message
       properties:
@@ -502,6 +509,7 @@ components:
           type: string
     CompleteBookingInput:
       type: object
+      title: CompleteBookingInput
       required:
       - miles
       - paid_for_fuel
@@ -518,6 +526,7 @@ components:
           type: string
     CreateBookingInput:
       type: object
+      title: CreateBookingInput
       required:
       - driver_name
       - starts_at
@@ -531,6 +540,7 @@ components:
           type: string
     CreateEventInput:
       type: object
+      title: CreateEventInput
       required:
       - name
       - location
@@ -554,6 +564,7 @@ components:
           format: int32
     ErrorMessage:
       type: object
+      title: ErrorMessage
       required:
       - message
       properties:
@@ -561,6 +572,7 @@ components:
           type: string
     EventDto:
       type: object
+      title: EventDto
       required:
       - id
       - name
@@ -598,6 +610,7 @@ components:
       - Fraser
     InputModel:
       type: object
+      title: InputModel
       required:
       - name
       - title
@@ -615,6 +628,7 @@ components:
           format: int32
     PresignedLinkDto:
       type: object
+      title: PresignedLinkDto
       required:
       - presigned_link
       properties:
@@ -622,6 +636,7 @@ components:
           type: string
     Review:
       type: object
+      title: Review
       required:
       - id
       - name
@@ -650,6 +665,7 @@ components:
           format: naive-date-time
     SendNotificationRequest:
       type: object
+      title: SendNotificationRequest
       required:
       - id
       properties:
@@ -657,6 +673,7 @@ components:
           type: string
     SetBingoSquareInput:
       type: object
+      title: SetBingoSquareInput
       required:
       - checked
       properties:
@@ -664,6 +681,7 @@ components:
           type: boolean
     SuccessMessage:
       type: object
+      title: SuccessMessage
       required:
       - message
       properties:
@@ -671,6 +689,7 @@ components:
           type: string
     UploadImageDto:
       type: object
+      title: UploadImageDto
       required:
       - image_id
       properties:

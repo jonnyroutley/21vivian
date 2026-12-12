@@ -9,7 +9,7 @@ name = "entity"
 path = "src/lib.rs"
 
 [dependencies]
-poem-openapi = { version = "5.0.2", features = ["swagger-ui", "chrono"] }
-serde = "1.0.203"
-sea-orm = { version = "0.12", features = [ "sqlx-postgres", "runtime-tokio-rustls", "macros" ] }
-chrono = { version = "0.4", default_features = false }
+poem-openapi = { version = "5.1.16", features = ["swagger-ui", "chrono"] }
+serde = "1.0.230"
+sea-orm = { version = "2.0.4", features = [ "sqlx-postgres", "runtime-tokio-rustls", "macros" ] }
+chrono = { version = "0.4.46", default-features = false }

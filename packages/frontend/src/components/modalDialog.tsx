@@ -25,19 +25,19 @@ export function ModalDialog({
 		>
 			<DialogBackdrop
 				transition
-				className="fixed inset-0 bg-emerald-950 bg-opacity-75 transition-opacity data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-100 data-[enter]:ease-out data-[leave]:ease-in"
+				className="fixed inset-0 bg-emerald-950 bg-opacity-75 transition-opacity data-closed:opacity-0 data-enter:duration-200 data-leave:duration-100 data-enter:ease-out data-leave:ease-in"
 			/>
 
 			<div className="fixed inset-0 z-10 w-screen overflow-y-auto">
 				<div className="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
 					<DialogPanel
 						transition
-						className="relative transform overflow-hidden rounded-lg bg-emerald-900 px-4 pb-4 pt-5 text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-100 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg sm:p-6 data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
+						className="relative transform overflow-hidden rounded-lg bg-emerald-900 px-4 pb-4 pt-5 text-left shadow-xl transition-all data-closed:translate-y-4 data-closed:opacity-0 data-enter:duration-200 data-leave:duration-100 data-enter:ease-out data-leave:ease-in sm:my-8 sm:w-full sm:max-w-lg sm:p-6 sm:data-closed:translate-y-0 sm:data-closed:scale-95"
 					>
 						<div className="absolute right-0 top-0 hidden pr-4 pt-4 sm:block">
 							<button
 								type="button"
-								className="rounded-md bg-emerald-950 hover:text-yellow-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+								className="rounded-md bg-emerald-950 hover:text-yellow-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
 								onClick={() => setOpen(false)}
 							>
 								<span className="sr-only">Close</span>

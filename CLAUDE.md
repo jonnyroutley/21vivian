@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-### Frontend (`packages/frontend`, Bun, Node v22.3.0)
+### Frontend (`packages/frontend`, Bun, Node 26.x)
 - `bun run dev` — dev server on **port 8080**
 - `bun run build` / `bun run start`
 - `bun run lint` — Biome check + autofix (formatter and linter; tab indent, double quotes)

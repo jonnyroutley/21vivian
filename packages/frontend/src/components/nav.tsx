@@ -141,7 +141,7 @@ export function NavButton() {
 										href={item.href}
 										onClick={() => setOpen(false)}
 										className={cn(
-											"block min-w-[8rem] rounded-full px-5 py-2 text-center text-xl lowercase shadow-md transition-[transform,box-shadow] duration-200 ease-out hover:-translate-x-1 hover:scale-[1.04] hover:shadow-xl motion-reduce:transition-none",
+											"block min-w-32 rounded-full px-5 py-2 text-center text-xl lowercase shadow-md transition-[transform,box-shadow] duration-200 ease-out hover:-translate-x-1 hover:scale-[1.04] hover:shadow-xl motion-reduce:transition-none",
 											isActive &&
 												"ring-2 ring-white ring-offset-2 ring-offset-neutral-950",
 										)}
