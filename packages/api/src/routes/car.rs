@@ -6,12 +6,15 @@ use entity::car_bookings;
 use poem_openapi::{param::Path, payload::Json, ApiResponse, Object, OpenApi, Tags};
 use sea_orm::{
     ActiveModelTrait, ColumnTrait, DatabaseConnection, DbErr, EntityTrait, QueryFilter, QueryOrder,
-    Set,
+    QuerySelect, Set,
 };
+use tokio::sync::Notify;
 
 use crate::services::notification_service::{NotificationBuilder, PushsaferService};
 
 const SITE_URL: &str = "https://21vivian.com";
+const REMINDER_RETRY_DELAY: Duration = Duration::from_secs(5 * 60);
+const REMINDER_MAX_SLEEP: Duration = Duration::from_secs(24 * 60 * 60);
 
 #[derive(Tags)]
 enum ApiTags {
@@ -21,6 +24,7 @@ enum ApiTags {
 pub struct CarApi {
     pub db: Arc<DatabaseConnection>,
     pub pushsafer_service: Arc<PushsaferService>,
+    pub booking_created: Arc<Notify>,
 }
 
 #[derive(Object)]
@@ -262,6 +266,8 @@ impl CarApi {
             }
         };
 
+        self.booking_created.notify_one();
+
         let notification = NotificationBuilder::new(
             "Muriel is booked 🚗".to_string(),
             format!(
@@ -344,18 +350,58 @@ impl CarApi {
     }
 }
 
-/// Periodically pushes a reminder for any booking that has ended but hasn't had
-/// its mileage logged yet, then marks it so we only nudge once.
+/// Pushes a reminder for any booking that has ended but hasn't had its mileage
+/// logged yet, then marks it so we only nudge once.
+///
+/// Sleeps until the next booking ends rather than polling: Neon only suspends
+/// (and stops billing) after 5 minutes without queries.
 pub async fn run_reminder_loop(
     db: Arc<DatabaseConnection>,
     pushsafer_service: Arc<PushsaferService>,
+    booking_created: Arc<Notify>,
 ) {
-    let interval = Duration::from_secs(300);
     loop {
-        if let Err(err) = send_due_reminders(&db, &pushsafer_service).await {
-            println!("Error sending car booking reminders:\n{:?}", err);
+        let delay = match process_reminders(&db, &pushsafer_service).await {
+            Ok(next_ends_at) => reminder_delay(next_ends_at, Utc::now().naive_utc()),
+            Err(err) => {
+                println!("Error sending car booking reminders:\n{:?}", err);
+                REMINDER_RETRY_DELAY
+            }
+        };
+
+        tokio::select! {
+            _ = tokio::time::sleep(delay) => {}
+            _ = booking_created.notified() => {}
         }
-        tokio::time::sleep(interval).await;
+    }
+}
+
+async fn process_reminders(
+    db: &DatabaseConnection,
+    pushsafer_service: &PushsaferService,
+) -> Result<Option<NaiveDateTime>, DbErr> {
+    send_due_reminders(db, pushsafer_service).await?;
+
+    car_bookings::Entity::find()
+        .select_only()
+        .column(car_bookings::Column::EndsAt)
+        .filter(car_bookings::Column::CompletedAt.is_null())
+        .filter(car_bookings::Column::ReminderSentAt.is_null())
+        .order_by_asc(car_bookings::Column::EndsAt)
+        .into_tuple()
+        .one(db)
+        .await
+}
+
+fn reminder_delay(next_ends_at: Option<NaiveDateTime>, now: NaiveDateTime) -> Duration {
+    match next_ends_at {
+        None => REMINDER_MAX_SLEEP,
+        // Still pending after a pass means marking it as sent failed, so back off.
+        Some(ends_at) if ends_at <= now => REMINDER_RETRY_DELAY,
+        Some(ends_at) => (ends_at - now)
+            .to_std()
+            .unwrap_or(REMINDER_RETRY_DELAY)
+            .min(REMINDER_MAX_SLEEP),
     }
 }
 
@@ -392,4 +438,35 @@ async fn send_due_reminders(
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn at(value: &str) -> NaiveDateTime {
+        value.parse().unwrap()
+    }
+
+    #[test]
+    fn sleeps_until_the_next_booking_ends() {
+        let delay = reminder_delay(Some(at("2026-01-01T14:00:00")), at("2026-01-01T12:00:00"));
+        assert_eq!(delay, Duration::from_secs(2 * 60 * 60));
+    }
+
+    #[test]
+    fn caps_sleep_when_next_booking_is_distant_or_absent() {
+        let now = at("2026-01-01T12:00:00");
+        assert_eq!(
+            reminder_delay(Some(at("2026-02-01T12:00:00")), now),
+            REMINDER_MAX_SLEEP
+        );
+        assert_eq!(reminder_delay(None, now), REMINDER_MAX_SLEEP);
+    }
+
+    #[test]
+    fn backs_off_when_a_booking_is_still_overdue() {
+        let delay = reminder_delay(Some(at("2026-01-01T11:00:00")), at("2026-01-01T12:00:00"));
+        assert_eq!(delay, REMINDER_RETRY_DELAY);
+    }
 }

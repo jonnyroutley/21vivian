@@ -16,6 +16,7 @@ use poem_openapi::{OpenApi, OpenApiService, Webhook};
 use sea_orm::DatabaseConnection;
 use std::fs::File;
 use std::io::Write;
+use tokio::sync::Notify;
 
 use crate::services::ai_service::AiService;
 use crate::services::notification_service::PushsaferService;
@@ -42,6 +43,7 @@ pub fn app_routes(
     s3_service: S3Service,
     pushsafer_service: Arc<PushsaferService>,
     ai_service: Arc<AiService>,
+    booking_created: Arc<Notify>,
 ) -> Route {
     let api_base_url = match env::var("API_BASE_URL") {
         Ok(url) => url.to_string(),
@@ -62,6 +64,7 @@ pub fn app_routes(
         car::CarApi {
             db: Arc::clone(&db),
             pushsafer_service: pushsafer_service.clone(),
+            booking_created,
         },
         upload::UploadApi {
             db: Arc::clone(&db),
