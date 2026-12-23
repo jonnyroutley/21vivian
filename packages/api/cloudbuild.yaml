@@ -16,5 +16,14 @@ steps:
       - 'push'
       - 'gcr.io/vivian-472117/github.com/jonnyroutley/21vivian:$COMMIT_SHA'
 
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:slim'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'api21vivian'
+      - '--region=europe-west1'
+      - '--image=gcr.io/vivian-472117/github.com/jonnyroutley/21vivian:$COMMIT_SHA'
+
 options:
   logging: CLOUD_LOGGING_ONLY
