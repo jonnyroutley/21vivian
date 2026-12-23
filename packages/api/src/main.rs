@@ -11,6 +11,7 @@ use sea_orm::{Database, DatabaseConnection, DbErr};
 use services::{
     ai_service::AiService, notification_service::PushsaferService, upload_service::S3Service,
 };
+use tokio::sync::Notify;
 use tracing_subscriber::{fmt::format::FmtSpan, EnvFilter};
 
 mod routes;
@@ -70,9 +71,11 @@ async fn main() -> Result<(), std::io::Error> {
         env::var("GEMINI_BASE_URL").unwrap(),
     );
 
+    let booking_created = Arc::new(Notify::new());
     tokio::spawn(routes::car::run_reminder_loop(
         Arc::clone(&db),
         Arc::clone(&pushsafer_service),
+        Arc::clone(&booking_created),
     ));
 
     let startup_time = Utc::now();
@@ -82,6 +85,7 @@ async fn main() -> Result<(), std::io::Error> {
         s3_service,
         Arc::clone(&pushsafer_service),
         Arc::new(ai_service),
+        booking_created,
     )
     .with(Tracing);
 
