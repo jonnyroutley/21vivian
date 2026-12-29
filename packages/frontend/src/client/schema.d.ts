@@ -197,108 +197,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/bingo/{board}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Every square of a board that has ever been toggled. */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    board: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json; charset=utf-8": components["schemas"]["BingoSquareDto"][];
-                    };
-                };
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/bingo/{board}/{square}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    board: string;
-                    square: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json; charset=utf-8": components["schemas"]["SetBingoSquareInput"];
-                };
-            };
-            responses: {
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json; charset=utf-8": components["schemas"]["BingoSquareDto"];
-                    };
-                };
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/car/bookings": {
         parameters: {
             query?: never;
@@ -792,11 +690,6 @@ export interface components {
             /** Format: int32 */
             event_id: number;
         };
-        BingoSquareDto: {
-            square: string;
-            checked: boolean;
-            updated_at: string;
-        };
         CarBookingDto: {
             /** Format: int32 */
             id: number;
@@ -885,9 +778,6 @@ export interface components {
         };
         SendNotificationRequest: {
             id: string;
-        };
-        SetBingoSquareInput: {
-            checked: boolean;
         };
         SuccessMessage: {
             message: string;

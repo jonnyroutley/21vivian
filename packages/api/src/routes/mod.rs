@@ -1,4 +1,3 @@
-pub mod bingo;
 pub mod car;
 pub mod chat;
 pub mod event;
@@ -56,9 +55,6 @@ pub fn app_routes(
             pushsafer_service: pushsafer_service.clone(),
         },
         event::EventApi {
-            db: Arc::clone(&db),
-        },
-        bingo::BingoApi {
             db: Arc::clone(&db),
         },
         car::CarApi {
